@@ -1,0 +1,91 @@
+/* Κοινό στυλ. Στυλ μίας μόνο σελίδας μπαίνει στο <style> αυτής της σελίδας. */
+:root {
+  --text: #1f2933;
+  --muted: #52606d;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --border: #7b8794;
+  --primary: #0b4f8a;
+  --primary-dark: #083a66;
+  --danger: #a61b1b;
+  --success: #1b5e3b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--primary); }
+
+/* Ορατή εστίαση για όσους χρησιμοποιούν πληκτρολόγιο */
+:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 8px; top: 8px; padding: 8px 12px; background: var(--surface); z-index: 1; }
+
+/* Κεφαλίδα και μενού */
+.site-header { background: var(--surface); border-bottom: 1px solid #cbd2d9; }
+.site-header .inner, main, .site-footer { max-width: 60rem; margin: 0 auto; padding: 16px; }
+.site-header .inner { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.brand { font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+nav a { display: inline-block; padding: 10px 0; }
+nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
+
+h1 { font-size: 1.75rem; line-height: 1.2; }
+
+/* Κάρτα: φόρμα, δρομολόγιο, κράτηση */
+.card { background: var(--surface); border: 1px solid #cbd2d9; border-radius: 8px; padding: 16px; margin: 0 0 16px; }
+
+/* Φόρμες */
+.field { margin-bottom: 16px; }
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+input, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Κουμπιά: 44px ύψος, πάνω από τα 24px του WCAG 2.5.8 */
+.button {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.button:hover { background: var(--primary-dark); }
+.button.secondary { color: var(--primary); background: var(--surface); }
+.button.secondary:hover { background: #e6eef6; }
+.button.danger { background: var(--danger); border-color: var(--danger); }
+.button.danger:hover { background: #7f1515; }
+.button:disabled { color: var(--muted); background: #e4e7eb; border-color: #cbd2d9; cursor: not-allowed; }
+
+/* Πολλά κουμπιά μαζί: <div class="actions"> */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Μηνύματα */
+/* Το κενό μήνυμα δεν κρύβεται με display: none, για να το διαβάζει ο αναγνώστης οθόνης */
+.message:empty { margin: 0; }
+.message.error { color: var(--danger); }
+.message.success { color: var(--success); }
+
+.site-footer { color: var(--muted); font-size: 0.875rem; }
