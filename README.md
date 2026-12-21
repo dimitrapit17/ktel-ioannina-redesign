@@ -19,14 +19,29 @@ python3 server.py
 export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 ```
 
+## Δομή φακέλων
+
+```
+server.py          ξεκινά την εφαρμογή
+db.py              σχήμα βάσης και βοηθητικές συναρτήσεις
+seed.py            δοκιμαστικά δεδομένα
+backend/           διαδρομές API: trips.py, auth.py, bookings.py, manage.py
+frontend/          οι σελίδες .html
+frontend/css/      style.css
+frontend/js/       τα αρχεία JavaScript
+```
+
+Ο server δίνει στον browser μόνο ό,τι είναι μέσα στο `frontend/`. Εκεί δεν μπαίνει τίποτα που δεν πρέπει να δει ο χρήστης.
+
 ## Ποιος αλλάζει ποια αρχεία
 
-| Μέλος | Αρχεία | Branch |
-| --- | --- | --- |
-| Α | `trips.py`, `auth.py`, `index.html`, `login.html`, `register.html`, `search.js`, `account.js` | `anazitisi-logariasmoi` |
-| Β | `bookings.py`, `kratisi.html`, `kratiseis.html`, `booking.js`, `my-bookings.js` | `kratisi` |
-| Γ | `manage.py`, `diaxeirisi.html`, `manage.js` | `allagi-akyrosi` |
-| Κοινά, μετά από συμφωνία | `server.py`, `db.py`, `seed.py`, `style.css`, `requirements.txt`, `.gitignore`, `README.md` | |
+| Μέλος | `backend/` | `frontend/` | `frontend/js/` | Branch |
+| --- | --- | --- | --- | --- |
+| Α | `trips.py`, `auth.py` | `index.html`, `login.html`, `register.html` | `search.js`, `account.js` | `anazitisi-logariasmoi` |
+| Β | `bookings.py` | `kratisi.html`, `kratiseis.html` | `booking.js`, `my-bookings.js` | `kratisi` |
+| Γ | `manage.py` | `diaxeirisi.html` | `manage.js` | `allagi-akyrosi` |
+
+Κοινά, αλλάζουν μόνο μετά από συμφωνία: `server.py`, `db.py`, `seed.py`, `frontend/css/style.css`, `requirements.txt`, `.gitignore`, `README.md`.
 
 ## Συμβόλαιο API
 

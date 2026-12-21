@@ -3,27 +3,18 @@
 import os
 import secrets
 
-from flask import Flask, abort, request, send_from_directory
+from flask import Flask, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
-from auth import auth
-from bookings import bookings
+from backend.auth import auth
+from backend.bookings import bookings
+from backend.manage import manage
+from backend.trips import trips
 from db import error, init_db
-from manage import manage
-from trips import trips
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# Μόνο αυτά τα αρχεία δίνει ο server στον browser.
+# Ο server δίνει στον browser μόνο ό,τι είναι μέσα στον φάκελο frontend.
 # Έτσι δεν μπορεί κανείς να κατεβάσει τη βάση ή τον κώδικα Python.
-PUBLIC_FILES = {
-    "index.html", "login.html", "register.html",        # Μέλος Α
-    "search.js", "account.js",
-    "kratisi.html", "kratiseis.html",                   # Μέλος Β
-    "booking.js", "my-bookings.js",
-    "diaxeirisi.html", "manage.js",                     # Μέλος Γ
-    "style.css",                                        # κοινό
-}
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend")
 
 app = Flask(__name__, static_folder=None)
 
@@ -43,14 +34,13 @@ init_db()
 
 @app.get("/")
 def home():
-    return send_from_directory(BASE_DIR, "index.html")
+    return send_from_directory(FRONTEND_DIR, "index.html")
 
 
 @app.get("/<path:filename>")
 def public_file(filename):
-    if filename not in PUBLIC_FILES:
-        abort(404)
-    return send_from_directory(BASE_DIR, filename)
+    # Η send_from_directory απαντά 404 για ό,τι είναι έξω από τον φάκελο
+    return send_from_directory(FRONTEND_DIR, filename)
 
 
 MESSAGES = {

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Εγγραφή | Δρομολόγια Ιωαννίνων</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Οι κρατήσεις μου | Δρομολόγια Ιωαννίνων</title>
+  <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:,">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <nav aria-label="Κύριο μενού">
         <ul>
           <li><a href="index.html">Αναζήτηση</a></li>
-          <li><a href="kratiseis.html">Οι κρατήσεις μου</a></li>
+          <li><a href="kratiseis.html" aria-current="page">Οι κρατήσεις μου</a></li>
           <li><a href="diaxeirisi.html">Αλλαγή ή ακύρωση</a></li>
           <li id="account"><a href="login.html">Σύνδεση</a></li>
         </ul>
@@ -24,8 +24,8 @@
   </header>
 
   <main id="content" tabindex="-1">
-    <h1>Εγγραφή</h1>
-    <!-- TODO Μέλος Α: φόρμα εγγραφής. Ο κώδικας μπαίνει στο account.js -->
+    <h1>Οι κρατήσεις μου</h1>
+    <!-- TODO Μέλος Β: λίστα κρατήσεων, με σύνδεσμο diaxeirisi.html?code=<κωδικός> σε καθεμία -->
     <p id="message" class="message" aria-live="polite"></p>
   </main>
 
@@ -33,6 +33,7 @@
     <p>Φοιτητική εργασία με φανταστικά δεδομένα. Δεν είναι ο επίσημος ιστότοπος του ΚΤΕΛ.</p>
   </footer>
 
-  <script src="account.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/my-bookings.js"></script>
 </body>
 </html>
